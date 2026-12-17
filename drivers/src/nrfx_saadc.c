@@ -71,7 +71,9 @@ typedef struct
     nrf_saadc_value_t          calib_samples[2];             ///< Scratch buffer for post-calibration samples.
     uint16_t                   samples_converted;            ///< Number of samples present in result buffer when in the blocking mode.
     nrfy_saadc_channel_input_t channels_input[SAADC_CH_NUM]; ///< Array holding input of each of the channels.
-    nrf_saadc_state_t          saadc_state;                  ///< State of the SAADC driver.
+    // Volatile: the interrupt handler reads the state, so the store in nrfx_saadc_mode_trigger()
+    // must not be moved after the START task trigger.
+    volatile nrf_saadc_state_t saadc_state;                  ///< State of the SAADC driver.
     nrf_saadc_state_t          saadc_state_prev;             ///< Previous state of the SAADC driver.
     uint8_t                    channels_configured;          ///< Bitmask of the configured channels.
     uint8_t                    channels_activated;           ///< Bitmask of the activated channels.
